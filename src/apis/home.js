@@ -5,3 +5,9 @@ export function getBannerAPI (){
     url:'home/banner'
   })
 }
+
+export function getNewAPI (){
+  return httpInstance({
+    url:'home/new'
+  })
+}
