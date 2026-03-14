@@ -17,6 +17,10 @@ const router = createRouter({
       {
         path: 'category',
         component: Category
+      },
+      {
+        path: 'category/:id',
+        component: Category
       }
     ]
   }, 
