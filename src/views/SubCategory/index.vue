@@ -29,6 +29,25 @@ onMounted(() => {
     getGoodList();
 });
 
+const tabChange = () => {
+    reqData.value.page = 1;
+    disabled.value = false; // 切换分类时需要重置禁用状态
+    getGoodList();
+}
+
+const disabled = ref(false)
+
+const loadMore = async () => {
+    reqData.value.page++;
+    const res = await getSubCategoryAPI(reqData.value);
+    goodList.value = [...goodList.value, ...res.data.result.items];
+    
+    // 如果返回的数组长度为 0，说明后面已经没有数据了，停止加载
+    if (res.data.result.items.length === 0) {
+      disabled.value = true
+    }
+}
+
 </script>
 
 <template>
@@ -44,12 +63,12 @@ onMounted(() => {
       </el-breadcrumb>
     </div>
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="reqData.sortField" @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
-      <div class="body">
+      <div class="body" v-infinite-scroll="loadMore" :infinite-scroll-disabled="disabled">
          <!-- 商品列表-->
          <GoodsItem v-for="item in goodList" :key="item.id" :goods="item" />
       </div>
