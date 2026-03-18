@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { getDetailAPI } from '@/apis/detail';
 import { useRoute } from 'vue-router';
+import DetailHot from './components/DetailHot.vue';
 
 const route = useRoute();
 const goodsDetail = ref({});
@@ -26,7 +27,7 @@ onMounted(() => {
           </el-breadcrumb-item>
           <el-breadcrumb-item :to="{ path: `/category/${goodsDetail.categories[0].id}` }">{{ goodsDetail.categories[0].name }}
           </el-breadcrumb-item>
-          <el-breadcrumb-item>抓绒保暖，毛毛虫子儿童运动鞋</el-breadcrumb-item>
+          <el-breadcrumb-item>{{ goodsDetail.name }}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
       <!-- 商品信息 -->
@@ -118,7 +119,8 @@ onMounted(() => {
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-
+              <DetailHot :hot-type="1"/>
+              <DetailHot :hot-type="2"/>
             </div>
           </div>
         </div>
