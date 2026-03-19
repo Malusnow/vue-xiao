@@ -1,4 +1,6 @@
 import axios from 'axios'
+import 'element-plus/theme-chalk/el-message.css'
+import { ElMessage } from 'element-plus'
 
 const httpInstance = axios.create({
     baseURL: 'http://pcapi-xiaotuxian-front-devtest.itheima.net/',
@@ -22,6 +24,7 @@ httpInstance.interceptors.response.use(function (response) {
   }, function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
+    ElMessage({ type: 'warning', message: error.response.data.message  })
     return Promise.reject(error);
   });
 
