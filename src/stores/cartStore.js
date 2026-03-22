@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";  
+import { computed } from "vue";
 export const useCartStore = defineStore("cart", () => {
     const cartList = ref([]);
     const addCart = (item) => {
@@ -12,13 +13,17 @@ export const useCartStore = defineStore("cart", () => {
         const index = cartList.value.findIndex((item) => item.skuId === skuId);
         cartList.value.splice(index, 1);
     };
-    const clearCart = () => {
-        cartList.value = [];
-    };
+    const allCount = computed(() => {
+        return cartList.value.reduce((sum, item) => sum + item.count, 0);
+    });
+    const allPrice = computed(() => {
+        return cartList.value.reduce((sum, item) => sum + item.price * item.count, 0).toFixed(2);
+    });
     return {
         cartList,
         addCart,
         delCart,
-        clearCart,
+        allCount,
+        allPrice,
     };
 });
