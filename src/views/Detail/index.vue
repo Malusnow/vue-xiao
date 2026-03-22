@@ -3,8 +3,9 @@ import { onMounted, ref } from 'vue';
 import { getDetailAPI } from '@/apis/detail';
 import { useRoute } from 'vue-router';
 import DetailHot from './components/DetailHot.vue';
-
+import { useCartStore } from '@/stores/cartStore';
 const route = useRoute();
+const cartStore = useCartStore();
 const goodsDetail = ref({});
 const getGoodsDetail = async () => {
   const res = await getDetailAPI(route.params.id);
@@ -15,8 +16,30 @@ onMounted(() => {
   getGoodsDetail();
 });
 
+let skuObj = {};
 const skuChange = (skuId) => {
   console.log('选中的skuId', skuId);
+  skuObj = { ...skuId };
+}
+const count = ref(1);
+const handleChange = (value) => {
+  console.log('选中的数量', value);
+}
+
+const addCart = () => {
+  if (!skuObj.skuId) {
+    return ElMessage.warning('请选择商品规格');
+  }
+  cartStore.addCart({
+    id: goodsDetail.value.id,
+    name: goodsDetail.value.name,
+    picture: goodsDetail.value.mainPictures[0],
+    price: goodsDetail.value.price,
+    count: count.value,
+    skuId: skuObj.skuId,
+    attrsText: skuObj.specsText,
+    selected: true,
+  });
 }
 </script>
 
@@ -90,10 +113,10 @@ const skuChange = (skuId) => {
               <!-- sku组件 -->
               <XtxSku :goods="goodsDetail" @change="skuChange"/>
               <!-- 数据组件 -->
-
+              <el-input-number v-model="count" @change="handleChange"/>
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn">
+                <el-button size="large" class="btn" @click="addCart">
                   加入购物车
                 </el-button>
               </div>
