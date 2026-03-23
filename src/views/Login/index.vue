@@ -1,6 +1,6 @@
 <script setup>
 
-import { ref } from 'vue'
+import { ref } from 'vue'   
 import 'element-plus/theme-chalk/el-message.css'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
@@ -9,9 +9,9 @@ import { useUserStore } from '@/stores/user'
 const userStore = useUserStore()
 
 const form = ref({
-    account: '',
+    account: '',    
     password: '',
-    agree: false
+    agree: true 
 })
 
 const rules = {
