@@ -8,6 +8,12 @@ export const useCartStore = defineStore("cart", () => {
     const userStore = useUserStore();
     const isLogin = computed(() => userStore.userInfo.token);
     const cartList = ref([]);
+
+    const updateCart = async (skuId, count) => {
+        const res = await findNewCartListAPI();
+        cartList.value = res.data.result;
+        }
+
     const addCart = async(item) => {
         const { skuId, count } = item;
 
@@ -39,10 +45,12 @@ export const useCartStore = defineStore("cart", () => {
         
     };
 
-    const updateCart = async (skuId, count) => {
-        const res = await findNewCartListAPI();
-        cartList.value = res.data.result;
-        }
+
+    const clearCart = () => {
+        cartList.value = [];
+    };
+
+
 
     const singleCheck = (skuId, selected) => {
         const item = cartList.value.find((i) => i.skuId === skuId);
@@ -79,7 +87,9 @@ export const useCartStore = defineStore("cart", () => {
         allChecked,
         singleCheckAll,
         selectedCount,
-        selectedPrice
+        selectedPrice,
+        clearCart,
+        updateCart
     };
 }, {
     persist: true,
