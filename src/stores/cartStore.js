@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";  
 import { computed } from "vue";
-import { useUserStore } from "./user";
-import { insertCartAPI, findNewCartListAPI } from "@/apis/cart";
+import { useUserStore } from "./userStore";
+import { insertCartAPI, findNewCartListAPI, delCartAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore("cart", () => {
     const userStore = useUserStore();
@@ -18,18 +18,31 @@ export const useCartStore = defineStore("cart", () => {
         existedItem ? (existedItem.count += item.count) : cartList.value.push(item);
         } else {
             await insertCartAPI({ skuId, count });
-            const res = await findNewCartListAPI();
-            cartList.value = res.data.result;
+            updateCart();
         }
 
 
 
         
     };
-    const delCart = (skuId) => {
-        const index = cartList.value.findIndex((item) => item.skuId === skuId);
-        cartList.value.splice(index, 1);
+    const delCart = async (skuId) => {
+        if (isLogin.value) {
+            // 登录状态下删除购物车项的逻辑
+            // 这里可以调用删除购物车项的API接口，并更新cartList
+            await delCartAPI([skuId]);
+            updateCart();
+        } else {
+            // 非登录状态下删除购物车项的逻辑
+            const index = cartList.value.findIndex((item) => item.skuId === skuId);
+            cartList.value.splice(index, 1);
+        }
+        
     };
+
+    const updateCart = async (skuId, count) => {
+        const res = await findNewCartListAPI();
+        cartList.value = res.data.result;
+        }
 
     const singleCheck = (skuId, selected) => {
         const item = cartList.value.find((i) => i.skuId === skuId);

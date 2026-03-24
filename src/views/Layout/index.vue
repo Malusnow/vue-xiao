@@ -5,7 +5,7 @@ import LayoutNav from './components/LayoutNav.vue';
 import LayoutFixed from './components/LayoutFixed.vue';
 import { RouterView } from 'vue-router';
 import { onMounted } from 'vue';
-import { useCategoryStore } from '@/stores/category';
+import { useCategoryStore } from '@/stores/categoryStore';
 
 const categoryStore = useCategoryStore();
 onMounted(() => categoryStore.getCategory());
