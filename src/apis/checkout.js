@@ -9,7 +9,7 @@ export const getCheckInfoAPI = (data) => {
 export const createOrderAPI = (data) => {
   return httpInstance({
     url: '/member/order',
-    method: 'post',
+    method: 'POST',
     data
   })
 }

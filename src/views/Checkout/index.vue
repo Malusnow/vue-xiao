@@ -8,7 +8,7 @@ const cartStore = useCartStore()
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 默认地址
 
-const geiCheckInfo = async () => {
+const getCheckInfo = async () => {
     const res = await getCheckInfoAPI()
     checkInfo.value = res.data.result
     // 获取默认地址
@@ -16,7 +16,7 @@ const geiCheckInfo = async () => {
 }
 
 onMounted(() => {
-    geiCheckInfo()
+    getCheckInfo()
 })
 
 const showDialog = ref(false)  // 切换地址的dialog
