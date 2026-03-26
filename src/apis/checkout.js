@@ -5,3 +5,11 @@ export const getCheckInfoAPI = (data) => {
     url: '/member/order/pre',
   })
 }
+
+export const createOrderAPI = (data) => {
+  return httpInstance({
+    url: '/member/order',
+    method: 'post',
+    data
+  })
+}
