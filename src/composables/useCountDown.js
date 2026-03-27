@@ -5,7 +5,7 @@ import { ref, computed, onUnmounted } from "vue";
 export const useCountDown = () => {
     const timer = null
     const time = ref(0)
-    const formatTime = computed(() => dayjs.unix(time.value).format("mm分ss秒"))
+    const formattime = computed(() => dayjs.unix(time.value).format("mm分ss秒"))
     const start = (currentTime) => {
         time.value = currentTime
         timer = setInterval(() => {
@@ -18,7 +18,7 @@ export const useCountDown = () => {
     })
 
     return {
-        formatTime,
+        formattime,
         start
     }
 }
