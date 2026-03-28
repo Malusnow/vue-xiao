@@ -46,7 +46,7 @@ const singleCheck = (item, selected) => {
                 <p>&yen;{{ i.price }}</p>
               </td>
               <td class="tc">
-                <el-input-number v-model="i.count" />
+                <el-input-number @change="(count) => cartStore.changeCount(i.skuId, count)" :model-value="i.count" />
               </td>
               <td class="tc">
                 <p class="f16 red">&yen;{{ (i.price * i.count).toFixed(2) }}</p>

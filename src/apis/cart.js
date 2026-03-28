@@ -35,3 +35,14 @@ export const mergeCartAPI = (data) => {
         data
     })
 }
+
+export const updateCartAPI = ({ skuId, selected, count }) => {
+    return httpInstance({
+        url: '/member/cart/' + skuId,
+        method: 'PUT',
+        data: {
+            selected,
+            count
+        }
+    })
+}
